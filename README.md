@@ -1,84 +1,69 @@
-# WaveletBC7 Texture Compression — Research Framework (v1)
+# WaveletBC7 — Texture Compression Research (V3)
 
-Research goal: **test whether fixed/adaptive Wavelet preprocessing improves decoded BC7 texture quality** using paired, reproducible experiments. No improvement is presumed.
+**Canonical development branch: `main` (the only remaining branch).**
 
-## Components
-- `src/wavelet.py`: existing wavelet filtering implementation.
-- `src/wavelet_bc7/codec.py`: existing Microsoft DirectXTex texconv wrapper.
-- `src/metrics.py`: existing PSNR, SSIM, MAE.
-- `src/wavelet_bc7/research.py`: experiment runner, hashes, environment capture, edge MAE and artifact export.
-- `src/wavelet_bc7/analysis.py`: per-image paired comparisons with percentile bootstrap intervals.
-- `scripts/run_research.py`: CLI runner.
-- `docs/experiment_protocol.md`: methods and limitations.
+Research question: **How does fixed or edge-adaptive Haar-wavelet preprocessing affect reconstructed RGB albedo texture quality after BC7 block compression?** Quality improvement is **not presumed**.
 
-## Recommended Windows installation (Python 3.11 x64)
+This repository contains the original code, texture inputs, test suite and GitHub Actions experiment definitions. Thesis drafts, sources and scientific writing are organized separately in [WaveletBC7-Thesis-Research](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research).
 
-After cloning, run from PowerShell in the project root:
+## V3 research status
+
+- 120 RGB/RGBA albedo textures across **brick, fabric, metal, organic, stone, wood** (20 each), size 1024×1024.
+- Original PNGs unchanged. Only **RGB** is analyzed; alpha is ignored, without blending.
+- Reproducible, material-stratified split: **72 reserved train / 24 validation / 24 held-out test**. Train is **not** used to fit V3.
+- Validation compares baseline BC7 with Fixed / Adaptive Haar preprocessing at strengths 0.5, 1, 2, 4. Parameters selected by mean paired ΔPSNR on validation only.
+- Held-out test compares baseline with locked Fixed and Adaptive strengths.
+- Metrics: PSNR, SSIM, MAE, edge-region MAE, preprocessing/encoding/decoding timings and DDS bytes.
+- [Successful V3 validation run](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/44264613921) and [successful held-out test run](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Texture-Compression/actions/runs/44277231913).
+- Original frozen V3 implementation checkpoint: `565ec67ec80e1a34c68f65a6deb48647ca1d1365` (still available in **main history**).
+- **Numerical findings require reaggregation and verification against actual raw CSV artifacts before being used in thesis claims.** Do not assume gain over baseline.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `src/wavelet.py` | One-level Haar DWT; fixed and Sobel edge-adaptive soft threshold |
+| `src/wavelet_bc7/` | Research runner, texconv codec, DDS inspection, paired analysis, RGB extraction |
+| `src/metrics.py` | Image quality metrics |
+| `scripts/run_research.py` | Run an experiment from a JSON config |
+| `scripts/prepare_v3_validation.py` | Build deterministic stratified split and validation config |
+| `scripts/select_v3_parameters.py` | Lock strengths from validation alone |
+| `scripts/prepare_v3_test.py` | Build held-out test config |
+| `scripts/generate_report.py` | Generate actual result summaries and charts |
+| `desktop/main.py` | Existing experimental PySide6 research interface |
+| `tests/` | Python tests, including migrated DDS parsing checks |
+| `resources/textures/` | Original texture assets (do not change for audit) |
+| `docs/` | Scientific protocols, reproducibility notes and prior exploratory work |
+| `.github/workflows/` | CI and retained experiment definitions |
+
+Historical exploratory work and V1/V2 workflows are preserved as supporting evidence but should **not** be presented as held-out V3 measurements. The original implementation history remains in main even after redundant branch names were removed. See [cleanup audit](docs/branch_consolidation_2026-12-03.md).
+
+## Windows installation
+
+Requirements: Windows, Python 3.11 x64, Git. From repository root:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1
 ```
 
-This creates the project-local `.venv`, installs all dependencies including PySide6 and pytest, validates the environment, and runs tests. Read [Windows installation guide](docs/windows_setup.md). Virtual environments are not copied between computers; rerun setup after cloning.
+This creates a project-local `.venv`, installs Python dependencies and runs setup checks. See [Windows installation guide](docs/windows_setup.md). The project uses [Microsoft DirectXTex texconv](https://github.com/microsoft/DirectXTex); record its binary hash/version for reproducible scientific results.
 
-## Manual installation (Python 3.11+)
-```bash
-python -m pip install -r requirements.txt
-python -m pip install pytest
-```
-Download a trusted compatible `texconv.exe` separately (not bundled), for example from Microsoft's DirectXTex release.
-
-## Run the pilot
-```bash
-python -m scripts.run_research --config configs/pilot.json
-```
-Runs three pre-existing albedo textures, three methods, CPU BC7 encoding, then writes:
-- `results/experiments/pilot_001/raw_results.csv`
-- `results/experiments/pilot_001/paired_summary.csv`
-- `results/experiments/pilot_001/config.json`
-- `results/experiments/pilot_001/environment.json`
-- `results/experiments/pilot_001/artifacts/` with PNG/DDS outputs
-
-The run refuses to overwrite an existing nonempty output directory. To repeat a run, change `output_directory` in a copied config. No results are fabricated or committed.
-
-## Generate thesis tables and plots
-After a successful experiment:
-```bash
-python -m scripts.generate_report results/experiments/pilot_001
-```
-Creates `report.md` and PNG/SVG paired-comparison charts in `figures/`. These are computed from real `paired_summary.csv` values; no example numbers are substituted.
-
-## Tests
-```bash
-python -m pytest tests/test_research.py
-```
-
-## Scientific precautions
-The pilot data are for functional testing only, not for a defensible thesis conclusion. Expand to independently sourced textures and grouped splits; freeze the test configuration before evaluating it. Report quality regressions alongside improvements. BC7 is fixed-rate for fixed dimensions and mip levels, so output size reduction is NOT the stated goal.
-
-## Future work
-Statistical significance on a locked test set, cluster bootstrap by material, repeated timing runs, chart/report generator, normal/roughness-specific metrics, API layer. This branch is the first working research foundation, not a finished thesis with validated empirical results.
-
-## V1 strength sweep (Windows 11)
-
-The 13-arm pilot sweep (BC7 baseline, six fixed strengths and six adaptive strengths) is configured in `configs/sweep_v1.json`. See [the Windows 11 sweep guide](docs/sweep_v1_windows11.md) for the exact commands, measured CSV exports, plots, limitations and rerun procedure. The repository does not include invented benchmark measurements.
-
-## BC7 baseline error diagnostics
-
-After running the V1 sweep, inspect pixel-error heatmaps, 4×4 BC7 block errors, edge/nonedge errors and Haar residual subbands:
+## Run tests and launch research tools
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.analyze_bc7_errors results/experiments/sweep_v1_001
+.\.venv\Scripts\python.exe -m pytest tests/ -q
+.\.venv\Scripts\python.exe -m scripts.run_research --config configs/pilot.json
 ```
 
-See [BC7 Error Analysis guide](docs/bc7_error_analysis.md). Results are measured from the original image and the baseline decoded PNG, never invented or assumed to show improvements.
+The `pilot.json` data set is a **software smoke test only**, not a scientific validation set. To see the experimental desktop GUI, use `start_studio.bat` after setup. Run fresh output directories to avoid accidentally overwriting evidence.
 
-## Dataset integration (120 albedo textures)
+## Scientific safeguards
 
-Validate the uploaded textures and export an inventory without changing the three-image pilot manifest:
+1. Compare decoded images to the **original RGB input**, not preprocessed image.
+2. Keep codec binary/profile, color space, dimensions, and mip levels consistent between methods.
+3. BC7 is fixed-rate at fixed size and mip count: **do not claim byte-size reduction** merely from preprocessing.
+4. Never re-tune methods based on held-out test results and then report the same test as independently held out.
+5. Preserve source, hash, and license/provenance notes before distributing dataset files.
+6. Negative results and limitations are valid research outcomes.
 
-```powershell
-.\.venv\Scripts\python.exe -m scripts.validate_dataset --root resources/textures/train/albedo
-```
-
-See [dataset integration guide](docs/dataset_integration.md). Independent train/validation/test splits require verified per-image provenance in `datasets/provenance.csv`; no split is invented automatically.
+No obsolete branches remain; the single `main` retains the research and legacy histories.
