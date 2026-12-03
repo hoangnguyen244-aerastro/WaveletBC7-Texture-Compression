@@ -5,7 +5,7 @@ The command was executed under `C:\Users\Admin` and created `C:\Users\Admin\.ven
 
 ## One-time setup per machine
 1. Install **Python 3.11 64-bit** (with Python Launcher `py`) and Git.
-2. Clone this branch with GitHub Desktop. Open the project folder in VS Code.
+2. Clone the default `main` branch with GitHub Desktop. Open the project folder in VS Code.
 3. In the project folder, right-click `setup_windows.ps1` and choose Run with PowerShell, or execute from PowerShell:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1
@@ -25,6 +25,6 @@ The command was executed under `C:\Users\Admin` and created `C:\Users\Admin\.ven
 - Run `Get-Location` to inspect your current directory.
 - If `.venv` is corrupted or was copied from another computer, rename or delete **only the project-local `.venv`** and rerun setup; never delete global Python.
 - If PowerShell execution policies block direct execution, use the explicit `powershell -NoProfile -ExecutionPolicy Bypass -File ...` command for this trusted repository script.
-- `test_gui.py` is only a manual file from an earlier tutorial, not part of the project.
-- `run_research_gui.ps1` is only a future launcher: the desktop GUI is not yet implemented.
+- The obsolete `test_gui.py` smoke demo was removed from the working tree; its history remains in Git.
+- The research GUI **is implemented** in `desktop/main.py` and is launched via `start_studio.bat`. The V3 scientific evidence, however, was collected by the reproducible CLI / GitHub Actions runner. See `docs/research_studio.md`.
 - Internet is required for initial dependency downloads. For stronger long-term exact reproducibility, introduce a tested hash-locked requirements file and archive the texconv binary SHA-256 and installer.
