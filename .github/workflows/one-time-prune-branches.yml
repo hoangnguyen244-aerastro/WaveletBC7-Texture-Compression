@@ -1,0 +1,74 @@
+name: One-time audited pruning of redundant branches
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/one-time-prune-branches.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-and-prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libopengl0 libgl1
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run existing automated unit tests
+        run: python -m pytest tests/test_research.py tests/test_sweep.py -q
+      - name: GUI smoke test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -c "from desktop.main import Studio; from PySide6.QtWidgets import QApplication; app = QApplication([]); w = Studio(); assert len(w.methods()) > 1; w.close()"
+      - name: Verify all obsolete refs against immutable expected commits
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/obsolete-refs.tsv <<'EOF'
+          analysis/bc7-error-diagnostics-v1 699a4fac2586f894cb5bf2bbab34382827b67ebe
+          archive/main-before-v3-consolidation-2026-12-03 5b8f28b8581ef89e2273b9f06d9248120ba151cf
+          data/dataset-integration-validation fc744942390d53979b42cdb2f282885e18467540
+          experiment/automated-pilot-evidence-2026 96c67123e7ade65c8c6ba02b4e853814b46f0dd5
+          experiment/dataset120-v2-exploratory 9d1ad35216a845056d0f44942a8ded415feeafb6
+          experiment/v1-parameter-sweep bb540e6232ba0c1c1c2b4bafd59102e0b4e88c96
+          experiment/v3-independent-split-validation 565ec67ec80e1a34c68f65a6deb48647ca1d1365
+          feature/research-framework-v1 9651f7963961668ad4b14ec643256a1e0881d8a6
+          refactor/wavelet-bc7-v03 a0a935ee68a8a898527a9e149957b986321bf2b3
+          EOF
+          test "${GITHUB_REF_NAME}" = "main"
+          test "$(git rev-parse --abbrev-ref HEAD)" = "HEAD" || true
+          while read -r name expected; do
+            actual=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$name" --jq '.object.sha')
+            test "$actual" = "$expected" || { echo "Changed branch $name; refusing destructive cleanup"; exit 1; }
+            git merge-base --is-ancestor "$expected" HEAD || { echo "Unmerged history $name"; exit 1; }
+            echo "OK: $name at expected ancestor $expected"
+          done < /tmp/obsolete-refs.tsv
+      - name: Delete only audited redundant branch refs (keep main)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r name expected; do
+            echo "Deleting redundant branch ref $name (commit preserved in main history)"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$name"
+          done < /tmp/obsolete-refs.tsv
+          echo "Remaining branches:"
+          remaining=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name')
+          echo "$remaining"
+          test "$remaining" = "main"
