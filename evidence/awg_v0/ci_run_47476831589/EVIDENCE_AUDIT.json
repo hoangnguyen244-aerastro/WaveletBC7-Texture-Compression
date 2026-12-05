@@ -1,0 +1,33 @@
+{
+  "status": "synthetic_verified",
+  "patterns": {
+    "gradient": {
+      "baseline_sse": 25027.0,
+      "routed_sse": 25027.0,
+      "exhaustive_sse": 24947.0,
+      "dds_bytes": 4244
+    },
+    "checker": {
+      "baseline_sse": 4096.0,
+      "routed_sse": 4096.0,
+      "exhaustive_sse": 4096.0,
+      "dds_bytes": 4244
+    },
+    "stripes": {
+      "baseline_sse": 4096.0,
+      "routed_sse": 4096.0,
+      "exhaustive_sse": 4096.0,
+      "dds_bytes": 4244
+    },
+    "noise": {
+      "baseline_sse": 16985503.0,
+      "routed_sse": 16703243.0,
+      "exhaustive_sse": 16607389.0,
+      "dds_bytes": 4244
+    }
+  },
+  "source_commit": "8d1083960bcc60ad33884cdaea1f239cb32e3afa",
+  "codec_sha256": "dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06",
+  "files": 81,
+  "scientific_limitations": "synthetic 64x64, one run, no independent test"
+}
