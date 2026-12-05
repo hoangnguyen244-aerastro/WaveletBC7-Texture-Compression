@@ -1,0 +1,45 @@
+{
+  "status": "train_engineering_verified",
+  "patterns": {
+    "brick_traincrop": {
+      "baseline_sse": 63073.0,
+      "routed_sse": 62925.0,
+      "exhaustive_sse": 62920.0,
+      "dds_bytes": 4244
+    },
+    "fabric_traincrop": {
+      "baseline_sse": 2407.0,
+      "routed_sse": 2407.0,
+      "exhaustive_sse": 2407.0,
+      "dds_bytes": 4244
+    },
+    "metal_traincrop": {
+      "baseline_sse": 24604.0,
+      "routed_sse": 24564.0,
+      "exhaustive_sse": 24564.0,
+      "dds_bytes": 4244
+    },
+    "organic_traincrop": {
+      "baseline_sse": 14249.0,
+      "routed_sse": 14249.0,
+      "exhaustive_sse": 14242.0,
+      "dds_bytes": 4244
+    },
+    "stone_traincrop": {
+      "baseline_sse": 203005.0,
+      "routed_sse": 202425.0,
+      "exhaustive_sse": 202425.0,
+      "dds_bytes": 4244
+    },
+    "wood_traincrop": {
+      "baseline_sse": 94287.0,
+      "routed_sse": 94204.0,
+      "exhaustive_sse": 94047.0,
+      "dds_bytes": 4244
+    }
+  },
+  "source_commit": "b55cec643f0b8e5e2c6f4fd22203ae47e006aba0",
+  "codec_sha256": "dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06",
+  "files": 120,
+  "scientific_limitations": "one 64x64 software smoke per input, single run, not an independent test"
+}

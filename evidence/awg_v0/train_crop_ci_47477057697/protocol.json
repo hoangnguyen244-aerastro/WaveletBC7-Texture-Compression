@@ -1,0 +1,23 @@
+{
+  "candidate_order": [
+    "baseline",
+    "soft_2",
+    "soft_8",
+    "adaptive_8"
+  ],
+  "unit": "4x4 BC7 blocks",
+  "preprocessor": "vectorized 1-level Haar shrink",
+  "features": "2-level Haar 4x4 energy",
+  "routed_thresholds": [
+    0.02,
+    0.15
+  ],
+  "primary_metric": "uint8 RGB SSE against ORIGINAL, block-additive",
+  "limitations": [
+    "single time run",
+    "whole-image encoder for every candidate",
+    "no GPU benchmark",
+    "no independent test",
+    "not patent-verified"
+  ]
+}

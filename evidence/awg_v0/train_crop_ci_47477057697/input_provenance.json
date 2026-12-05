@@ -1,0 +1,97 @@
+{
+  "description": "Six central 64x64 crops, one per V3 TRAIN material; software smoke only",
+  "seed": "wavelet-bc7-v3-independent-2026-11-18",
+  "selected_source_files": [
+    {
+      "pattern": "brick_traincrop",
+      "image_id": "brick_02",
+      "split": "train",
+      "material": "brick",
+      "png_path": "resources\\textures\\train\\albedo\\Brick_02.png",
+      "png_sha256": "4e5f4df4b3c7cdac001ab217d3a0edd2cfa543f961aef8367872e3edc7c9a97c",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    },
+    {
+      "pattern": "fabric_traincrop",
+      "image_id": "fabric_03",
+      "split": "train",
+      "material": "fabric",
+      "png_path": "resources\\textures\\train\\albedo\\Fabric_03.png",
+      "png_sha256": "f4a151eda14c336818cbdd8659e761c8a6e47efb05bb37554cacca9f5a38f19b",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    },
+    {
+      "pattern": "metal_traincrop",
+      "image_id": "metal_02",
+      "split": "train",
+      "material": "metal",
+      "png_path": "resources\\textures\\train\\albedo\\Metal_02.png",
+      "png_sha256": "408e9189438febbf55ff51d44cb26dd18bf899a82c7447acaccaa01ec705fe6a",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    },
+    {
+      "pattern": "organic_traincrop",
+      "image_id": "organic_01",
+      "split": "train",
+      "material": "organic",
+      "png_path": "resources\\textures\\train\\albedo\\Organic_01.png",
+      "png_sha256": "3a67802cb71e1841ed3b022811df8e481c353f85fa9a32c5260ad7fd176f1e4a",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    },
+    {
+      "pattern": "stone_traincrop",
+      "image_id": "stone_01",
+      "split": "train",
+      "material": "stone",
+      "png_path": "resources\\textures\\train\\albedo\\Stone_01.png",
+      "png_sha256": "1d7f33f6e79906a53abb6658e43fd106faea28132082e906beead05dc6a73390",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    },
+    {
+      "pattern": "wood_traincrop",
+      "image_id": "wood_03",
+      "split": "train",
+      "material": "wood",
+      "png_path": "resources\\textures\\train\\albedo\\Wood_03.png",
+      "png_sha256": "d2b5a1984bd8f00796f7a499ab74eeffe11273a9993368e881120b4e27f94559",
+      "crop": [
+        480,
+        480,
+        64,
+        64
+      ],
+      "rgb_only": true
+    }
+  ],
+  "test_usage": "No validation/test textures were read or tuned"
+}

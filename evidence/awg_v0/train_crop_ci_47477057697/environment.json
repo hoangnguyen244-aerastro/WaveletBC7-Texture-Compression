@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-05T04:09:51.343664+00:00",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "numpy": "2.4.6",
+  "pillow": "11.3.0",
+  "pywavelets": "1.8.0",
+  "scikit_image": "0.26.0",
+  "git_commit": "b55cec643f0b8e5e2c6f4fd22203ae47e006aba0",
+  "texconv_sha256": "dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06",
+  "backend": "CPU -nogpu",
+  "size": 64,
+  "seed": 20261205,
+  "research_status": "training-only texture crop engineering pilot",
+  "os": "Windows-10-10.0.26100-SP0"
+}
