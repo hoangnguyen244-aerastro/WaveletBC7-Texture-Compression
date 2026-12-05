@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.17)
+project(awg_bc7_v2 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT DEFINED BC7ENC_ROOT)
+  message(FATAL_ERROR "Pass -DBC7ENC_ROOT=path-to-pinned-MIT-bc7enc")
+endif()
+add_executable(awg_v2 awg_block_v2.cpp
+  "${BC7ENC_ROOT}/bc7enc.cpp"
+  "${BC7ENC_ROOT}/bc7decomp.cpp")
+target_include_directories(awg_v2 PRIVATE "${BC7ENC_ROOT}")
+if(MSVC)
+  target_compile_options(awg_v2 PRIVATE /O2 /W3 /EHsc)
+else()
+  target_compile_options(awg_v2 PRIVATE -O3 -Wall -Wextra -fno-strict-aliasing)
+endif()
