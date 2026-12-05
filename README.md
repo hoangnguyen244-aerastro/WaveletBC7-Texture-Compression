@@ -1,3 +1,11 @@
+## NEW — AWG-BC7 v0 executable research prototype
+
+**[📌 Protocol and reproducible Windows pilot](docs/awg_v0_protocol.md)** · **[🧪 Research code](src/awg_bc7/core.py)** · **[📊 GitHub Actions pilot](.github/workflows/awg-v0-pilot.yml)**
+
+This is a non-confidential proof of feasibility, **not** a new patented encoder or a proven speed/size improvement. Candidate-by-candidate whole-image encoding is slower by construction; exact block selection only supplies a same-encoder MSE baseline safeguard. Older V3 workflows and the original 120 textures remain untouched.
+
+---
+
 # WaveletBC7 — Texture Compression Research (V3)
 
 **Canonical development branch: `main` (the only remaining branch).**
