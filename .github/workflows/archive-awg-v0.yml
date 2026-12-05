@@ -1,0 +1,49 @@
+name: Archive audited AWG v0 CI evidence permanently
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-awg-v0.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-synthetic-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '47476831589'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Require completed successful corrected Windows BC7 run
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run watch "$RUN_ID" --exit-status --interval 10
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .conclusion)" = success
+      - name: Retrieve full synthetic evidence ZIP from the exact successful run
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run download "$RUN_ID" --name awg-v0-synthetic-bc7-evidence --dir _awg_input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify all checksums, rows, DDS format and baseline safeguard
+        run: python -m scripts.archive_awg_evidence --artifact _awg_input --out evidence/awg_v0/ci_run_47476831589
+      - name: Commit verified synthetic outputs for long-term citation
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/awg_v0/ci_run_47476831589
+          if git diff --cached --quiet; then
+            echo "Already archived"; exit 0
+          fi
+          git commit -m "Archive audited synthetic AWG v0 DDS, decoded PNG and raw CSV evidence"
+          git push
