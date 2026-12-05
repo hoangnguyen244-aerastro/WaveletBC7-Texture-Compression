@@ -113,6 +113,10 @@ def run_one(exe, img, source, out, *, modes, warmup, repeats, save_samples):
                  "dds_file_bytes":bc7.stat().st_size+148,
                  "candidate_calls":data["candidate_calls"],
                  "selected_nonbaseline_blocks":data["selected_nonbaseline_blocks"],
+                 "refined_blocks":int(data.get("refined_blocks",0)),
+                 "first_pass_ms":float(data.get("fast_pass_ms",0)),
+                 "ranking_ms":float(data.get("ranking_ms",0)),
+                 "refine_ms":float(data.get("refine_ms",0)),
                  "encode_ms_median":data["median_encode_ms"],
                  "encode_ms_min":data["min_encode_ms"],
                  "encode_ms_max":data["max_encode_ms"],
@@ -146,6 +150,7 @@ def main():
     p.add_argument("--warmup",type=int,default=0)
     p.add_argument("--repeats",type=int,default=1)
     p.add_argument("--exhaustive",action="store_true")
+    p.add_argument("--modes",default=None,help="Explicit comma-separated mode list, baseline first; for v2 or other ablations")
     args=p.parse_args()
     root=Path(args.root).resolve()
     exe=Path(args.exe).resolve()
@@ -161,7 +166,9 @@ def main():
         entries=entries[:args.limit]
     if not entries:
         raise ValueError("No matching images")
-    modes=MODES+("exhaustive_exact",) if args.exhaustive else MODES
+    modes=tuple(args.modes.split(",")) if args.modes else (MODES+("exhaustive_exact",) if args.exhaustive else MODES)
+    if len(modes)!=len(set(modes)) or not modes or modes[0]!="baseline":
+        raise ValueError("Methods must be unique and start with baseline")
     out.mkdir(parents=True,exist_ok=True)
     version=subprocess.run(["git","rev-parse","HEAD"],capture_output=True,text=True,check=True).stdout.strip()
     system={"platform":platform.platform(),"python":sys.version,"cpu":platform.processor(),
