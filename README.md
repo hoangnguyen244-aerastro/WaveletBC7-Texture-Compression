@@ -1,3 +1,13 @@
+## ✅ AWG-BC7 — latest verified engineering evidence (05 Dec 2026)
+
+- **[📊 6 real-material TRAIN crops — verified BC7 results and PNGs](evidence/awg_v0/train_crop_ci_47477057697/REPORT.md)** · [original-source SHA256 audit](evidence/awg_v0/train_crop_ci_47477057697/EVIDENCE_AUDIT.json)
+- **[🧪 4 synthetic patterns — verified BC7 results](evidence/awg_v0/ci_run_47476831589/REPORT.md)** · [original CSV](evidence/awg_v0/ci_run_47476831589/raw_results.csv)
+- **[🧮 Source algorithm](src/awg_bc7/core.py)** · [Windows training-crop workflow](.github/workflows/awg-train-crop-smoke.yml) · [Thesis scientific discussion](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/04_Experiments/AWG_V0/TRAIN_CROP_2026-12-05_REPORT_RU.md)
+
+Both passes verify standard BC7 DDS block assembly and **SSE no worse than the included baseline** for the selected blocks. They do **not** show encoder-speed or VRAM benefits, patent novelty, or independent statistical validation. The 6 original sources were all from the reserved TRAIN split; only center crops 64×64 were tested.
+
+---
+
 ## NEW — AWG-BC7 v0 executable research prototype
 
 **[📌 Protocol and reproducible Windows pilot](docs/awg_v0_protocol.md)** · **[🧪 Research code](src/awg_bc7/core.py)** · **[📊 GitHub Actions pilot](.github/workflows/awg-v0-pilot.yml)**
