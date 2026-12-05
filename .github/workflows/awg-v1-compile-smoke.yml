@@ -1,0 +1,59 @@
+name: AWG v1 native BC7 build and full-resolution one-image smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - native/awg_v1/**
+      - scripts/run_awg_v1.py
+      - .github/workflows/awg-v1-compile-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch pinned bc7enc MIT source
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git clone --filter=blob:none https://github.com/richgel999/bc7enc_rdo.git _external/bc7enc_rdo
+          git -C _external/bc7enc_rdo checkout b9438627eef73a1157e84201b6fa6eb2ffd6d9f0
+          test "$(git -C _external/bc7enc_rdo rev-parse HEAD)" = "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0"
+          cp _external/bc7enc_rdo/LICENSE native/awg_v1/UPSTREAM_LICENSE.txt
+      - name: Compile C++ block-level encoder
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cmake -S native/awg_v1 -B _build/awg_v1 -DCMAKE_BUILD_TYPE=Release -DBC7ENC_ROOT="$PWD/_external/bc7enc_rdo"
+          cmake --build _build/awg_v1 --config Release -j 2
+      - name: Actual 1024x1024 RGB BC7 benchmark, one Brick TRAIN image
+        run: python -m scripts.run_awg_v1 --material brick --split train --limit 1 --exe _build/awg_v1/awg_block --output results/experiments/awg_v1/smoke_brick --warmup 0 --repeats 1
+      - name: Verify rows and BC7 exact safeguard
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import csv
+          p=Path('results/experiments/awg_v1/smoke_brick')
+          with (p/'raw_results.csv').open(newline='',encoding='utf-8') as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==3
+          records={r['mode']:r for r in rows}
+          assert float(records['routed_exact']['sse']) <= float(records['baseline']['sse'])
+          assert all(int(r['dds_payload_bytes'])==1048576 for r in rows)
+          print((p/'REPORT.md').read_text(encoding='utf-8'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v1-1024-brick-smoke
+          path: |
+            results/experiments/awg_v1/smoke_brick/
+            native/awg_v1/UPSTREAM_LICENSE.txt
+          retention-days: 30
