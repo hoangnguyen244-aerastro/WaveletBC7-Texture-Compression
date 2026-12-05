@@ -1,0 +1,86 @@
+[
+  {
+    "image_id": "organic_15",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_15.png",
+    "source_sha256": "2cf9eb8f7bc410ee765268958f3625a3572c7382443b408a108b2268241b0b0d"
+  },
+  {
+    "image_id": "organic_12",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_12.png",
+    "source_sha256": "51789483f33fc15466fa7951c509d01f09eecf0ab3224544044e1768d4aed350"
+  },
+  {
+    "image_id": "organic_13",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_13.png",
+    "source_sha256": "73f811fcbcd5eec046a3c5eb42c46d7455a1d1b9d65da6e39d17f101f2b4f26c"
+  },
+  {
+    "image_id": "organic_10",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_10.png",
+    "source_sha256": "c397575c419246684e9dd8da15b13a4675e4c631015433363b88c5e6b6d9e1ff"
+  },
+  {
+    "image_id": "organic_01",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_01.png",
+    "source_sha256": "3a67802cb71e1841ed3b022811df8e481c353f85fa9a32c5260ad7fd176f1e4a"
+  },
+  {
+    "image_id": "organic_09",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_09.png",
+    "source_sha256": "b84cd026fe18ea37da74f40e23d8676510fdf257a7723c1b85c3013109ca4595"
+  },
+  {
+    "image_id": "organic_02",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_02.png",
+    "source_sha256": "6c6d9abf5f039cdf989e953cfff650821eab94ee5de956b9fa3798b0c5faa9e9"
+  },
+  {
+    "image_id": "organic_18",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_18.png",
+    "source_sha256": "e89138cdb9f11498c32d5f9f420918d263794fddaf4368f0754bddc882ec0457"
+  },
+  {
+    "image_id": "organic_04",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_04.png",
+    "source_sha256": "b99d114cb2921e7ac79f45172c5c633d238b84cf96988fa88059525610794103"
+  },
+  {
+    "image_id": "organic_05",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_05.png",
+    "source_sha256": "f8a6aa579cf513aba1503edd5c2ad4b982f14a4fba060af79216fdac1843e6ae"
+  },
+  {
+    "image_id": "organic_07",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_07.png",
+    "source_sha256": "cbf3c12a3a0d37ff3224e5f73237cd4a086146b01421a0d09adf45bb57065acf"
+  },
+  {
+    "image_id": "organic_19",
+    "material": "organic",
+    "split": "train",
+    "path": "Organic_19.png",
+    "source_sha256": "cfc96b0a4fe64726bc17ac9d446e6626eb6762595c2e033bb9d2c89fcff3ca24"
+  }
+]

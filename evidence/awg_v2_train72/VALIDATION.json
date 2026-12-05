@@ -1,0 +1,45 @@
+{
+  "verified": true,
+  "scope": "TRAIN-only exploratory v2",
+  "originals": 72,
+  "rows": 936,
+  "paired_rows": 792,
+  "methods": [
+    "baseline",
+    "fast_plain",
+    "upgrade_random_25",
+    "upgrade_variance_25",
+    "upgrade_wavelet_10",
+    "upgrade_wavelet_25",
+    "upgrade_wavelet_50",
+    "upgrade_error_10",
+    "upgrade_error_25",
+    "upgrade_error_50",
+    "upgrade_fused_10",
+    "upgrade_fused_25",
+    "upgrade_fused_50"
+  ],
+  "material_balance": {
+    "brick": 12,
+    "fabric": 12,
+    "metal": 12,
+    "organic": 12,
+    "stone": 12,
+    "wood": 12
+  },
+  "source_commit": "90542abcf061bf8643c8f51f4ef1c3bb33a629bd",
+  "upstream_sha": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "pareto_modes_on_train": [
+    "baseline",
+    "fast_plain",
+    "upgrade_error_10",
+    "upgrade_error_25",
+    "upgrade_error_50"
+  ],
+  "training_selection_only": {
+    "within_0_1db": "baseline",
+    "within_0_5db": "upgrade_error_25",
+    "within_1_0db": "upgrade_error_10"
+  },
+  "proof": "every upgraded image SSE <= same-source fast BC7; 10/25/50 nested exact-K budgets"
+}

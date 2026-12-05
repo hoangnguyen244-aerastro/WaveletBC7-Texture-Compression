@@ -1,0 +1,86 @@
+[
+  {
+    "image_id": "wood_13",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_13.png",
+    "source_sha256": "4cc5114298a874caebb322bdc47b474c6d5ba092fac5a488e9aa5cded59d5a47"
+  },
+  {
+    "image_id": "wood_20",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_20.png",
+    "source_sha256": "13c4af71917e07de995fbf211457f8d1b863744b6fa57db2646d08e052b56b3c"
+  },
+  {
+    "image_id": "wood_09",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_09.png",
+    "source_sha256": "db09ef65d338653298a9a4e7119a5efcecf385ecb1384211e8ba76de1fb0435d"
+  },
+  {
+    "image_id": "wood_14",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_14.png",
+    "source_sha256": "c96c3a2bee2e405a4bc7b067ee2e989c97c633141d5a0bbe52c60fc0ec846176"
+  },
+  {
+    "image_id": "wood_06",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_06.png",
+    "source_sha256": "d8a2beb89347556c88b1edad25f6de36209ae59141c0593ed1361abccf22c5cc"
+  },
+  {
+    "image_id": "wood_18",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_18.png",
+    "source_sha256": "4e94aff51bc1ffc2097bb30aefcb1508810833fc7f61451471da4aed70fa0468"
+  },
+  {
+    "image_id": "wood_16",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_16.png",
+    "source_sha256": "6dfd41b73a320a49a36020ffa3204a71443e17718d2d91a8dcd211f535c29bb6"
+  },
+  {
+    "image_id": "wood_03",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_03.png",
+    "source_sha256": "d2b5a1984bd8f00796f7a499ab74eeffe11273a9993368e881120b4e27f94559"
+  },
+  {
+    "image_id": "wood_04",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_04.png",
+    "source_sha256": "258e44301062abde9e59f76b7dac4846f3763487eadcc7fb4439c0d5b230f3e3"
+  },
+  {
+    "image_id": "wood_17",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_17.png",
+    "source_sha256": "47d8934735c9ee2486f8f4a289b82eeda344217848df75d33b22e06478e3333f"
+  },
+  {
+    "image_id": "wood_07",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_07.png",
+    "source_sha256": "f8b742b9b81c641bbf287e619610f3f81b1d5c4c494a56ef27e8493b967741f0"
+  },
+  {
+    "image_id": "wood_19",
+    "material": "wood",
+    "split": "train",
+    "path": "Wood_19.png",
+    "source_sha256": "269f776b80f61b0e577db39543480c837a42f65e29bc7cffbbf411bd321aa84b"
+  }
+]
