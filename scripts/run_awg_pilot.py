@@ -125,7 +125,7 @@ def run(output, texconv, size, seed):
             (folder/(mode+"_choice_counts.json")).write_text(json.dumps(counts,indent=2),encoding="utf-8")
             rows.append({"pattern":name,"method":"awg_"+mode,"sse":actual_sse,**measure(rgb,pix),
                          "encode_ms":sum(encode_times),"preprocess_ms":sum(preprocess_times),
-                         "decode_ms":actual_decode_ms,"selection_ms":select_ms,
+                         "decode_ms":sum(decode_times)+actual_decode_ms,"selection_ms":select_ms,
                          "assembly_ms":assembly_ms,"candidate_encode_total_ms":sum(encode_times),
                          "dds_bytes":dds.stat().st_size,"chosen_blocks":int(np.count_nonzero(indices)),
                          "is_synthetic":True})
@@ -135,7 +135,7 @@ def run(output, texconv, size, seed):
     by_pattern={name:{r["method"]:r for r in rows if r["pattern"]==name} for name in patterns(size,seed)}
     lines=["# AWG-BC7 v0 — synthetic-only pilot", "",
        "**Not a scientific validation or patent novelty result.** Four procedurally generated textures, size "+str(size)+"×"+str(size)+", one Windows runner and one timing sample.","",
-       "## Exact decoded-image MSE (lower is better)", "",
+       "## Exact decoded-image SSE (sum of squared RGB errors; lower is better)", "",
        "| Pattern | BC7 baseline | Wavelet-routed | Exhaustive candidates |", "|---|---:|---:|---:|"]
     for name, cases in by_pattern.items():
         lines.append(f"| {name} | {cases['baseline']['sse']:.0f} | {cases['awg_routed']['sse']:.0f} | {cases['awg_exhaustive']['sse']:.0f} |")
