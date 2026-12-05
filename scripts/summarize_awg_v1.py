@@ -168,7 +168,7 @@ def validate_and_summarize(indir,outdir,root):
     for row in rows:
         lines.append("| "+str(row["split"])+" | "+str(row["mode"])+" | "+str(row["n_images"])+" | "+fmt(row["mean_psnr_db"])+" | "+fmt(row["mean_delta_psnr_db"])+" | "+fmt(row["mean_encode_ms"],1)+" | "+fmt(row["median_image_speedup"],3)+"× |")
     lines += ["","## Critical interpretation",
-      "- Compare wavelet_fast **against fast_plain** to isolate the wavelet preprocessing effect under a fast BC7 encoder profile. A speedup against a slow baseline alone does not demonstrate a Wavelet contribution.",
+      "- Compare wavelet_fast against fast_plain as a **combined-policy** contrast, NOT a clean Wavelet ablation: wavelet_fast changes both pixel preprocessing and the decision to use full versus fast BC7 settings for high-detail blocks. To isolate preprocessing, add a wavelet_routing_without_preprocess arm with exactly matching per-block encoder settings.",
       "- routed_exact compares the baseline against one additional Wavelet-modified candidate, uses **two** full BC7 block encodes, and is not expected to beat baseline encoding time.",
       "- Numeric improvements from exact selection follow from baseline inclusion; they do not prove a novel codec or perceptual superiority.",
       "- Do not treat 120 samples as independent origins without evidence of source-family independence; bootstrap or p-values would need cluster-aware provenance.",
@@ -184,6 +184,7 @@ def validate_and_summarize(indir,outdir,root):
       "Upstream bc7enc commit: "+UPSTREAM]
     (outdir/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     (outdir/"VALIDATION.json").write_text(json.dumps({
+        "aggregator_revision":"preprocessing/profile confounding explicitly acknowledged",
         "verified":True,"images":len(ids),"rows":len(records),"paired_rows":len(paired),
         "split_counts":dict(splits),"methods":METHODS,"material_counts":{g:20 for g in MATERIALS},
         "upstream_commit":UPSTREAM,"source_commit":metadata[0]["git_commit"],
