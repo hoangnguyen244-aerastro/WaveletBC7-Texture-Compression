@@ -68,5 +68,5 @@ foreach ($Group in $Groups) {
     python -m scripts.run_awg_v1 --material $Group --split $Split --exe $Exe --output $Folder --warmup $Warmup --repeats $Repeats --limit $Limit
     if ($LASTEXITCODE -ne 0) { throw "AWG benchmark failed for $Group" }
 }
-Write-Output ("Benchmarked " + $Groups.Count + " groups; see " + $OutputRoot)
+Write-Output ("Benchmarked " + @($Groups).Count + " group(s); see " + $OutputRoot)
 Write-Output "This is a local CPU comparison; test split is not a fresh independent dataset after v1."
