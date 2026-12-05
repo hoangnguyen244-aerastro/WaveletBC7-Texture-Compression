@@ -1,0 +1,41 @@
+{
+  "schema": "awg-v2-development-selected-profiles/1",
+  "status": "TRAIN_ONLY_SELECTION__NOT_INDEPENDENTLY_VALIDATED",
+  "originals": 72,
+  "source_dataset": "resources/textures/train/albedo",
+  "training_record_commit": "90542abcf061bf8643c8f51f4ef1c3bb33a629bd",
+  "upstream_bc7enc_sha": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "algorithm_source": "native/awg_v2/awg_block_v2.cpp",
+  "quality_metric": "mean per-image decoded RGB PSNR in dB",
+  "timing_metric": "mean per-image native CPU encode median milliseconds (1 warmup + 2 runs) on GitHub Ubuntu CI",
+  "policy": "error-guided selective full-BC7 candidate after fast mode6; exact RGB SSE fallback; original pixels unchanged",
+  "selected_profiles": {
+    "speed_biased": {
+      "mode": "upgrade_error_10",
+      "max_train_mean_psnr_loss_db": 1,
+      "observed_train_mean_psnr_db": 44.3514,
+      "observed_train_mean_encode_ms": 90.75
+    },
+    "balanced": {
+      "mode": "upgrade_error_25",
+      "max_train_mean_psnr_loss_db": 0.5,
+      "observed_train_mean_psnr_db": 44.747,
+      "observed_train_mean_encode_ms": 168.08
+    },
+    "quality_biased": {
+      "mode": "upgrade_error_50",
+      "max_train_mean_psnr_loss_db": 0.2,
+      "observed_train_mean_psnr_db": 45.0225,
+      "observed_train_mean_encode_ms": 297.54
+    }
+  },
+  "contenders_not_on_train_pareto": [
+    "upgrade_wavelet_10",
+    "upgrade_wavelet_25",
+    "upgrade_wavelet_50",
+    "upgrade_fused_10",
+    "upgrade_fused_25",
+    "upgrade_fused_50"
+  ],
+  "scientific_caveat": "Modes are selected on previously exposed TRAIN images and are not an independent proof of Wavelet advantage or novelty. Full BC7 modes are limited by bc7enc modes 1/6; all outputs retain 8bpp. Revalidate on new external textures and one stable PC."
+}

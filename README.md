@@ -1,3 +1,15 @@
+## 🔬 AWG v2 — ĐÃ CÓ KẾT QUẢ 936 PHÉP ĐO VÀ BIỂU ĐỒ PARETO
+
+- **[📊 Xem biểu đồ chất lượng–thời gian](evidence/awg_v2_train72/pareto_quality_time.png)**
+- **[📈 Xem biểu đồ ngân sách mã hóa 10/25/50%](evidence/awg_v2_train72/gain_vs_upgrade_budget.png)**
+- **[📋 Báo cáo kiểm toán 72 TRAIN × 13 phương pháp](evidence/awg_v2_train72/REPORT.md)** · **[CSV](evidence/awg_v2_train72/raw_72x13.csv)** · **[SHA256](evidence/awg_v2_train72/VALIDATION.json)**
+- **[📄 Báo cáo học thuật tiếng Nga trong repository luận văn](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/04_Experiments/AWG_V2/RESULTS_TRAIN72_RU.md)**
+- **[⚙️ Ba profile được chọn trên tập train](configs/awg_v2_pareto_profiles.json)**
+
+**Quan sát:** error-guided refinement 25% đạt mean PSNR 44,747 dB / 168,08 ms, so với full BC7 45,164 dB / 510,91 ms. Các biến thể Wavelet-scored **không** nằm trên đường biên Pareto của tập train. Chưa có chứng minh về ưu thế của Wavelet, patent novelty, GPU hoặc 100× compression. Mọi phương án vẫn là standard BC7 8 bpp.
+
+---
+
 ## 🔬 AWG v1b — ablation trên 72 ảnh TRAIN 1024×1024, không dùng test
 
 **[ĐỌC BÁO CÁO ABLA­TION](evidence/awg_v1b_train72/REPORT.md)** · **[360 dòng CSV](evidence/awg_v1b_train72/raw_results_train72.csv)** · **[72 ảnh được kiểm toán SHA256](evidence/awg_v1b_train72/VALIDATION.json)**
