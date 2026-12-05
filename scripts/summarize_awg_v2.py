@@ -207,6 +207,8 @@ def validate(input_path, output_path, dataset):
         "training_selection_only":selections,
         "proof":"every upgraded image SSE <= same-source fast BC7; 10/25/50 nested exact-K budgets"
     },indent=2),encoding="utf-8")
+    from scripts.plot_awg_v2 import render
+    render(summary,out)
     files={str(f.relative_to(out)):digest(f) for f in out.rglob("*") if f.is_file()}
     (out/"SHA256_MANIFEST.json").write_text(json.dumps(files,indent=2),encoding="utf-8")
     print("\n".join(lines),flush=True)
