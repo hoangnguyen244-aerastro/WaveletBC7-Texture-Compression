@@ -1,3 +1,19 @@
+## 🔬 AWG v1b — ablation trên 72 ảnh TRAIN 1024×1024, không dùng test
+
+**[ĐỌC BÁO CÁO ABLA­TION](evidence/awg_v1b_train72/REPORT.md)** · **[360 dòng CSV](evidence/awg_v1b_train72/raw_results_train72.csv)** · **[72 ảnh được kiểm toán SHA256](evidence/awg_v1b_train72/VALIDATION.json)**
+
+| Trên 72 ảnh train | PSNR trung bình | Thời gian native encode TB |
+|---|---:|---:|
+| BC7 baseline | 45.1645 dB | 462.87 ms |
+| Fast BC7 (không Wavelet) | 43.4956 dB | 30.95 ms |
+| Wavelet routing nhưng **không sửa pixel** | 43.5970 dB | 45.02 ms |
+| Wavelet routing **và soft-threshold** | 37.2758 dB | 57.67 ms |
+| BC7 + kiểm tra chọn ứng viên chính xác | 45.1716 dB | 837.40 ms |
+
+**Kết quả nguyên nhân trên train:** khi giữ **cùng chính sách chọn BC7 fast/full**, thao tác tiền xử lý Wavelet soft-threshold giảm PSNR **6,3211 dB** so với phương án không chỉnh pixel, đồng thời làm chậm encoding. Như vậy công thức Wavelet hiện tại không có bằng chứng cải thiện codec. Đây là dữ liệu phát triển, **không phải test độc lập**, và vẫn cần dataset bên ngoài để kiểm nghiệm thiết kế tiếp theo.
+
+---
+
 ## 📊 AWG-BC7 — kết quả mới nhất trên 120 ảnh texture gốc 1024×1024
 
 **[XEM BẢNG KẾT QUẢ ĐẦY ĐỦ](evidence/awg_v1_120/REPORT.md)** · **[480 dòng dữ liệu gốc](evidence/awg_v1_120/raw_results_120.csv)** · **[kiểm toán SHA256](evidence/awg_v1_120/VALIDATION.json)** · **[luận văn Nga — Chương 5](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/04_Experiments/AWG_V1/RESULTS_120_RU.md)**
