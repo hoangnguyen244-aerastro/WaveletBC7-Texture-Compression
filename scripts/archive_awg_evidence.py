@@ -50,7 +50,7 @@ def check(source: Path, kind: str = "synthetic") -> dict:
         for entry in sources:
             if entry.get("split") != "train" or entry.get("pattern") not in patterns:
                 raise ValueError("Non-train image in engineering smoke")
-            path = (Path.cwd() / entry["png_path"]).resolve()
+            path = (Path.cwd() / entry["png_path"].replace(chr(92), "/")).resolve()
             if not path.is_relative_to(Path.cwd()) or not path.is_file():
                 raise ValueError(f"Source outside repository: {path}")
             if hashlib.sha256(path.read_bytes()).hexdigest() != entry["png_sha256"]:
