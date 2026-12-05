@@ -1,0 +1,46 @@
+name: Permanently archive audited Windows MSVC AWG smoke numbers
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-awg-v1b-windows.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-windows-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Confirm successful Windows MSVC executable run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/47480476926 --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47480476926
+          github-token: ${{ github.token }}
+          name: awg-v1b-windows-msvc-1024-compile-and-benchmark
+          path: _awg_win_ms
+      - name: Audit original PNG, BC7 payload, five methods and numerical CSV
+        run: python -m scripts.archive_awg_windows_smoke --input _awg_win_ms --out evidence/awg_v1b_windows_smoke
+      - name: Preserve only numeric and provenance files (exclude bulky DDS images)
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/awg_v1b_windows_smoke
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive audited 1024 MSVC Windows AWG block encode numeric smoke"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
