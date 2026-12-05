@@ -96,6 +96,7 @@ static void compress_image(const std::vector<uint8_t>&rgb,int w,int h,
     auto*dest=out.data()+(size_t(by)*(w/4)+bx)*16;
     original_block(rgb,w,bx,by,o);counts.blocks++;
     if(mode=="baseline"){bc7enc_compress_block(dest,o,&full);counts.calls++;continue;}
+    if(mode=="fast_plain"){bc7enc_compress_block(dest,o,&fast);counts.calls++;continue;}
     const Wave a=wavelet(o);
     int which=a.fraction<.02f?2:a.fraction<.15f?1:3;
     if(mode=="wavelet_fast"){
