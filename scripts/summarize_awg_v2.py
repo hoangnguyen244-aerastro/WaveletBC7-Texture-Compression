@@ -145,14 +145,26 @@ def validate(input_path, output_path, dataset):
     for mode in METHODS:
         rows=[r for r in records if r["mode"]==mode]
         pairs=[d for d in diffs if d["mode"]==mode]
+        if mode=="baseline":
+            delta_full=0.0
+            delta_fast=avg(float(v["baseline"]["psnr_db"])-float(v["fast_plain"]["psnr_db"]) for v in images.values())
+            speed_ratio=1.0
+        elif mode=="fast_plain":
+            delta_full=avg(float(v["fast_plain"]["psnr_db"])-float(v["baseline"]["psnr_db"]) for v in images.values())
+            delta_fast=0.0
+            speed_ratio=statistics.median(float(v["baseline"]["encode_ms_median"])/float(v["fast_plain"]["encode_ms_median"]) for v in images.values())
+        else:
+            delta_full=avg(d["delta_psnr_vs_full"] for d in pairs)
+            delta_fast=avg(d["delta_psnr_vs_fast"] for d in pairs)
+            speed_ratio=statistics.median(d["speedup_vs_full"] for d in pairs)
         summary.append({
             "mode":mode,"images":len(rows),
             "mean_psnr_db":avg(float(r["psnr_db"]) for r in rows),
             "mean_ssim":avg(float(r["ssim"]) for r in rows),
             "mean_native_encode_ms":avg(float(r["encode_ms_median"]) for r in rows),
-            "mean_psnr_delta_vs_full":avg(d["delta_psnr_vs_full"] for d in pairs) if pairs else 0,
-            "mean_psnr_delta_vs_fast":avg(d["delta_psnr_vs_fast"] for d in pairs) if pairs else 0,
-            "median_image_speedup_vs_full":statistics.median(d["speedup_vs_full"] for d in pairs) if pairs else 1,
+            "mean_psnr_delta_vs_full":delta_full,
+            "mean_psnr_delta_vs_fast":delta_fast,
+            "median_image_speedup_vs_full":speed_ratio,
             "mean_refined_block_fraction":avg(int(r["refined_blocks"])/BLOCKS for r in rows)
         })
     with (out/"summary_13_methods.csv").open("w",newline="",encoding="utf-8") as file:
