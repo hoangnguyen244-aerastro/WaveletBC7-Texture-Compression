@@ -1,0 +1,44 @@
+name: Archive audited AWG train-only texture-crop evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-awg-train.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-train-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '47477057697'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Require completed successful training-crop BC7 run
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run watch "$RUN_ID" --exit-status --interval 10
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .conclusion)" = success
+      - name: Download exact full training-crop evidence
+        run: gh run download "$RUN_ID" --name awg-v0-train-crops-bc7-smoke --dir _awg_train_input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit 36 rows, full SHA256 manifest, DDS, source PNG SHA and TRAIN split
+        run: python -m scripts.archive_awg_evidence --kind train --artifact _awg_train_input --out evidence/awg_v0/train_crop_ci_47477057697
+      - name: Preserve audited data and checksummed source provenance in Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidence/awg_v0/train_crop_ci_47477057697
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive audited AWG BC7 smoke on six reserved TRAIN texture crops"
+          git push
