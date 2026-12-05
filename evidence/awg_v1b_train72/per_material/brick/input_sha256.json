@@ -1,0 +1,86 @@
+[
+  {
+    "image_id": "brick_07",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_07.png",
+    "source_sha256": "29c5c28b54e81c7a7059468758c594b945245e6d61ca80100b45dfc748254dbe"
+  },
+  {
+    "image_id": "brick_11",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_11.png",
+    "source_sha256": "0585c6ca5c5b64d3a659d2095d8867f40dcea1130bb825f60d69cfa8b3112dd4"
+  },
+  {
+    "image_id": "brick_20",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_20.png",
+    "source_sha256": "112e84fd9160e29aa0f1d1e3eb9caa0e50db5fae0a5ff48107ef7cb06f043d2c"
+  },
+  {
+    "image_id": "brick_12",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_12.png",
+    "source_sha256": "cdc9ce7d1ba5b47050aca4fb2f81e3dd566df23bf895c88f88259f82a8a4c76f"
+  },
+  {
+    "image_id": "brick_14",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_14.png",
+    "source_sha256": "63ec4f13618dd26ae52a1827704b30fd47a09bdaa73ba05874823beb5bfb4890"
+  },
+  {
+    "image_id": "brick_04",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_04.png",
+    "source_sha256": "c7f57be1956ebe9feb26b051aa314bafe95a72c62c10e22e8225a751596364f5"
+  },
+  {
+    "image_id": "brick_02",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_02.png",
+    "source_sha256": "4e5f4df4b3c7cdac001ab217d3a0edd2cfa543f961aef8367872e3edc7c9a97c"
+  },
+  {
+    "image_id": "brick_19",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_19.png",
+    "source_sha256": "9a1703579ee6be13b606d37559ddadf22e8ac092026adebfa0cb9b8f33173091"
+  },
+  {
+    "image_id": "brick_10",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_10.png",
+    "source_sha256": "d65d2bf8071a3048825746273c154df768311033baff678ec0c537420af724e7"
+  },
+  {
+    "image_id": "brick_09",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_09.png",
+    "source_sha256": "4af5664c8ceab921dc03b0f59d4504811a258733b7a52a6b895f2fedac08c3e7"
+  },
+  {
+    "image_id": "brick_15",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_15.png",
+    "source_sha256": "a6abe29e9281017fd31834bc95af12064c0b560fbd1fe22ba91b81e4c240af73"
+  },
+  {
+    "image_id": "brick_05",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_05.png",
+    "source_sha256": "c9861c46eb04ff8b3a4bd09d719a707fe20a68c810bc25c1b688f4ae0d110897"
+  }
+]

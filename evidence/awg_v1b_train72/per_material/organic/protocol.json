@@ -1,0 +1,18 @@
+{
+  "material": "organic",
+  "split": "train",
+  "count": 12,
+  "modes": [
+    "baseline",
+    "fast_plain",
+    "wavelet_routing_plain",
+    "wavelet_fast",
+    "routed_exact"
+  ],
+  "repeats": 2,
+  "warmup": 1,
+  "seed": "wavelet-bc7-v3-independent-2026-11-18",
+  "selection_frozen": "heuristic thresholds 0.02/0.15 unchanged from v0 pilot",
+  "upstream_sha": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "test_policy": "do not tune algorithm with heldout measurements"
+}

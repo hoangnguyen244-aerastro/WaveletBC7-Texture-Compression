@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "scope": "TRAIN-only exploratory ablation",
+  "images": 72,
+  "rows": 360,
+  "paired": 288,
+  "methods": [
+    "baseline",
+    "fast_plain",
+    "wavelet_routing_plain",
+    "wavelet_fast",
+    "routed_exact"
+  ],
+  "source_commit": "56042ca2a649a0155dcc1792bfa5702608c5fe83",
+  "upstream": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "wavelet_preprocessing_delta_psnr_db": -6.321134189863643
+}

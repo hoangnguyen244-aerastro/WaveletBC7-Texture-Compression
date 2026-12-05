@@ -1,0 +1,86 @@
+[
+  {
+    "image_id": "fabric_03",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_03.png",
+    "source_sha256": "f4a151eda14c336818cbdd8659e761c8a6e47efb05bb37554cacca9f5a38f19b"
+  },
+  {
+    "image_id": "fabric_20",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_20.png",
+    "source_sha256": "198f5153f5daf5eacec25e4fc04dba72ea11e6a6e2d03891b4b7f6d6266ee5da"
+  },
+  {
+    "image_id": "fabric_07",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_07.png",
+    "source_sha256": "814eaf5b25671ea2e7869a701fc7efc4b57f3874983846207eb2ee23abfbbdee"
+  },
+  {
+    "image_id": "fabric_19",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_19.png",
+    "source_sha256": "72a4ec9d93961d26c6c56d4b202dc9679bb76e0e2dbed7fe0d879a45e7a71069"
+  },
+  {
+    "image_id": "fabric_06",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_06.png",
+    "source_sha256": "c3b36694041992528730c56e2ad86184df341b14a9a762a87236066a7050aa82"
+  },
+  {
+    "image_id": "fabric_15",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_15.png",
+    "source_sha256": "d7b5d00758ee33ad368e6c82a7e3c746cb90419918a7bc7667ad8878cb15943c"
+  },
+  {
+    "image_id": "fabric_12",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_12.png",
+    "source_sha256": "c2f8e10908597d0bfc9623912fde36333851903769b22656b2285d6c6a99e974"
+  },
+  {
+    "image_id": "fabric_13",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_13.png",
+    "source_sha256": "4edeacd5154f94bdce8ad831dd796b6dd39fe9c59d7dfbe932ea3a75eef72271"
+  },
+  {
+    "image_id": "fabric_10",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_10.png",
+    "source_sha256": "fc870473d168d646a09dbed5ab298be2ba4211cd799585666140eea6214993eb"
+  },
+  {
+    "image_id": "fabric_11",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_11.png",
+    "source_sha256": "ce59115b5c79a8598251f6ae2f7aa0f39140f1f183dee9f06936ba79c5769b1e"
+  },
+  {
+    "image_id": "fabric_17",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_17.png",
+    "source_sha256": "8ea6e516107cb624d98684759db69dcd1088f3c2cf041d8aad50deb5fa148582"
+  },
+  {
+    "image_id": "fabric_04",
+    "material": "fabric",
+    "split": "train",
+    "path": "Fabric_04.png",
+    "source_sha256": "f419a89c4f9790d86fdc9c9027e9989fc3dd94cd0837ab473169f8761913e72f"
+  }
+]
