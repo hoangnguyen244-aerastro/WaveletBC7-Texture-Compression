@@ -1,0 +1,67 @@
+name: AWG v2 Windows native BC7 and Microsoft texconv interoperability
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/awg-v2-windows-crosscheck.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-native:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Fetch fixed MIT bc7enc source
+        shell: pwsh
+        run: |
+          git clone --filter=blob:none https://github.com/richgel999/bc7enc_rdo.git _external/bc7enc_rdo
+          if ($LASTEXITCODE -ne 0) { throw "Clone failed" }
+          git -C _external/bc7enc_rdo checkout b9438627eef73a1157e84201b6fa6eb2ffd6d9f0
+          if ($LASTEXITCODE -ne 0) { throw "Pinned upstream checkout failed" }
+      - name: Build native AWG v2 on Windows MSVC
+        shell: pwsh
+        run: |
+          $external = (Resolve-Path "_external/bc7enc_rdo").Path
+          $configured = $false
+          foreach ($choice in @(@("Visual Studio 18 2026","_build/awg_v2_vs18"),@("Visual Studio 17 2022","_build/awg_v2_vs17"))) {
+            cmake -S native/awg_v2 -B $choice[1] -G $choice[0] -A x64 ("-DBC7ENC_ROOT=" + $external)
+            if ($LASTEXITCODE -eq 0) { $configured = $true; $folder = $choice[1]; break }
+          }
+          if (-not $configured) { throw "No compatible MSVC found" }
+          cmake --build $folder --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { throw "MSVC compile failed" }
+          $exe = Get-ChildItem $folder -Filter "awg_v2.exe" -Recurse -File | Select-Object -First 1
+          if ($null -eq $exe) { throw "No native exe" }
+          $exe.FullName | Set-Content -Path ".awg_v2_executable.txt" -Encoding UTF8
+      - name: Full 1024x1024 native run on one TRAIN image
+        shell: pwsh
+        run: |
+          $exe = (Get-Content .awg_v2_executable.txt -Raw).Trim()
+          python -m scripts.run_awg_v1 --material brick --split train --limit 1 --exe $exe --modes baseline,fast_plain,upgrade_random_25,upgrade_error_25,upgrade_wavelet_25,upgrade_fused_25 --output results/experiments/awg_v2/windows_smoke --warmup 1 --repeats 2
+          if ($LASTEXITCODE -ne 0) { throw "Native encoding failed" }
+      - name: Independent Microsoft DirectXTex BC7 decoder comparison, 6 sample DDS files
+        shell: pwsh
+        run: |
+          python -m scripts.check_awg_v1_texconv --sample-root results/experiments/awg_v2/windows_smoke/samples --output results/experiments/awg_v2/windows_decoder
+          if ($LASTEXITCODE -ne 0) { throw "Microsoft BC7 decode mismatch" }
+      - name: Audit 25 percent budget and exact fallback
+        shell: pwsh
+        run: |
+          python -c "import csv; p='results/experiments/awg_v2/windows_smoke/raw_results.csv'; r=list(csv.DictReader(open(p,encoding='utf-8'))); d={x['mode']:x for x in r}; assert len(r)==6; assert all(int(x['sse'])<=int(d['fast_plain']['sse']) and int(x['refined_blocks'])==16384 for k,x in d.items() if k.startswith('upgrade_')); print('PASSED full-res BC7 v2 Windows and all exact budget checks')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v2-windows-msvc-microsoft-crosscheck
+          path: |
+            results/experiments/awg_v2/windows_smoke/raw_results.csv
+            results/experiments/awg_v2/windows_smoke/environment.json
+            results/experiments/awg_v2/windows_smoke/protocol.json
+            results/experiments/awg_v2/windows_smoke/input_sha256.json
+            results/experiments/awg_v2/windows_decoder/DECODER_CROSSCHECK.json
+          retention-days: 30
