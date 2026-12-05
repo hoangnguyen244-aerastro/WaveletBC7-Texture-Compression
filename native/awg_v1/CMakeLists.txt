@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.17)
+project(awg_block LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT DEFINED BC7ENC_ROOT)
+  message(FATAL_ERROR "Pass -DBC7ENC_ROOT=path-to-pinned-bc7enc_rdo")
+endif()
+add_executable(awg_block awg_block.cpp
+  "${BC7ENC_ROOT}/bc7enc.cpp"
+  "${BC7ENC_ROOT}/bc7decomp.cpp")
+target_include_directories(awg_block PRIVATE "${BC7ENC_ROOT}")
+if(MSVC)
+  target_compile_options(awg_block PRIVATE /O2 /W3 /EHsc)
+else()
+  target_compile_options(awg_block PRIVATE -O3 -Wall -Wextra -fno-strict-aliasing)
+endif()
