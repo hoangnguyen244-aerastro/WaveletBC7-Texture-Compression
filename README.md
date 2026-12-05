@@ -1,3 +1,20 @@
+## 📊 AWG-BC7 — kết quả mới nhất trên 120 ảnh texture gốc 1024×1024
+
+**[XEM BẢNG KẾT QUẢ ĐẦY ĐỦ](evidence/awg_v1_120/REPORT.md)** · **[480 dòng dữ liệu gốc](evidence/awg_v1_120/raw_results_120.csv)** · **[kiểm toán SHA256](evidence/awg_v1_120/VALIDATION.json)** · **[luận văn Nga — Chương 5](https://github.com/hoangnguyen244-aerastro/WaveletBC7-Thesis-Research/blob/main/04_Experiments/AWG_V1/RESULTS_120_RU.md)**
+
+| CPU research mode (bc7enc pinned) | Mean PSNR | Mean encode time | Description |
+|---|---:|---:|---|
+| Baseline BC7 | 45.0424 dB | 453.8 ms | Original RGB, standard search profile |
+| Fast BC7 no wavelet | 43.3520 dB | 29.4 ms | Fast mode6-only |
+| Wavelet fast (AWG v1) | 37.1506 dB | 56.7 ms | Worse than fast_plain in both quality and time |
+| Routed exact (AWG v1) | 45.0493 dB | 812.9 ms | Includes baseline candidate, minuscule quality gain |
+
+**Kết luận khoa học:** Wavelet fast v1 hiện tại **không vượt BC7**, và fast_plain là đối chứng quan trọng. Số liệu dựa trên 120 PNG 1024×1024 (6 nhóm ×20), 480 lần đánh giá method/image, 1 warmup + 2 native-encode repetitions trên máy ảo GitHub-hosted Ubuntu CPU. Đây **không** phải benchmark GPU, không có chứng cứ giảm VRAM, hay 100×, và chưa phải phát minh được chứng nhận tính mới.
+
+**[AWG v1b — ablation tách Wavelet preprocessing khỏi fast/full mode routing](.github/workflows/awg-v1b-train-ablation.yml)**: chỉ đánh giá 72 ảnh TRAIN; không gọi kết quả sau hiệu chỉnh là independent test trên 24 ảnh đã xem. Toàn bộ 120 ảnh gốc được giữ nguyên.
+
+---
+
 ## ✅ AWG-BC7 — latest verified engineering evidence (05 Dec 2026)
 
 - **[📊 6 real-material TRAIN crops — verified BC7 results and PNGs](evidence/awg_v0/train_crop_ci_47477057697/REPORT.md)** · [original-source SHA256 audit](evidence/awg_v0/train_crop_ci_47477057697/EVIDENCE_AUDIT.json)
