@@ -1,9 +1,11 @@
 {
-  "REPORT.md": "125f633ec8d60480752630aea6d9a2c10e4973c50e2ac0527e3a8a97e981b2f2",
+  "REPORT.md": "96b041fd6fe5c934a38c1f3d8506c1a68131033060fe3939662ef6bc0c3ccabc",
   "raw_72x13.csv": "7ba95d26c7d6a2a8dc649c44512edaeee7fd6e1367cf4a5453dcdb250ceeaa2f",
+  "gain_vs_upgrade_budget.png": "6393102c9524acc19a3b1fb700a99978a194686458bcc2c4d30c58601081314c",
   "paired_72x11.csv": "7d8b90f291133a7b3c42a0850fa40749a4fcb3f3878d5a4e5f12de3281e8ee50",
   "VALIDATION.json": "9766b946c48a771b58329f72c23db21abbff2cc311ac4ef87a04c0e2dc4b9248",
-  "summary_13_methods.csv": "f0cc8e3abd73bb1aa23afab86ac8b141cc6d9babe5a529822b5fd89a95935a4b",
+  "summary_13_methods.csv": "97c300844fa392c46d3b2e137671f602beb2b2398201c97e07e1510e3981d58c",
+  "pareto_quality_time.png": "91d399fa7356885386d6beac0aaf1eafb59059aa445a681529d30d5a0f9d1555",
   "per_material/organic/input_sha256.json": "89aac3ab350fb2d174bb86caf15bb23e456ea5f95906b04e2c7dce66651dff34",
   "per_material/organic/REPORT.md": "290867d6e6825038613cddd66b1ebe9ec2cb039f051a2f6a5750c598e43c66c6",
   "per_material/organic/protocol.json": "e0f6064760ea85a1d53c4959fbfc6b1d3c30e029df4289c8b118ffe98ff3f2ae",

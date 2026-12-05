@@ -9,8 +9,8 @@ Each original is processed once per mode with warmup and 2 timed repetitions (na
 
 | Method | N | Mean PSNR, dB | Mean encoding, ms | ΔPSNR vs full, dB | ΔPSNR vs fast, dB |
 |---|---:|---:|---:|---:|---:|
-| baseline | 72 | 45.1645 | 510.91 | +0.0000 | +0.0000 |
-| fast_plain | 72 | 43.4956 | 35.34 | +0.0000 | +0.0000 |
+| baseline | 72 | 45.1645 | 510.91 | +0.0000 | +1.6688 |
+| fast_plain | 72 | 43.4956 | 35.34 | -1.6688 | +0.0000 |
 | upgrade_random_25 | 72 | 43.8409 | 170.19 | -1.3235 | +0.3453 |
 | upgrade_variance_25 | 72 | 44.2428 | 176.21 | -0.9217 | +0.7471 |
 | upgrade_wavelet_10 | 72 | 43.9062 | 98.95 | -1.2583 | +0.4106 |
