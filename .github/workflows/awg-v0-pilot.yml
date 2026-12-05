@@ -1,0 +1,50 @@
+name: AWG-BC7 v0 synthetic feasibility and BC7 decode verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/awg_bc7/**
+      - scripts/run_awg_pilot.py
+      - tests/test_awg_v0.py
+      - .github/workflows/awg-v0-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pure-python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Test Haar features, baseline safeguard and DDS assembly
+        run: python -m pytest tests/test_awg_v0.py tests/test_dds.py -q
+  windows-bc7-pilot:
+    runs-on: windows-latest
+    needs: pure-python-tests
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Recheck pure logic on Windows
+        run: python -m pytest tests/test_awg_v0.py -q
+      - name: Encode and independently decode 4 small synthetic textures
+        run: python -m scripts.run_awg_pilot --output-dir results/experiments/awg_v0/ci_smoke --size 64 --seed 20261205
+      - name: Publish pilot report in Actions summary
+        if: always()
+        shell: pwsh
+        run: |
+          $p = 'results/experiments/awg_v0/ci_smoke/REPORT.md'
+          if (Test-Path $p) { Get-Content $p | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v0-synthetic-bc7-evidence
+          path: results/experiments/awg_v0/ci_smoke/
+          retention-days: 30
+          if-no-files-found: warn
