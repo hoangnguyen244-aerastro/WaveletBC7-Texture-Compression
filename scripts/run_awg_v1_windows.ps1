@@ -31,11 +31,32 @@ git -C $External checkout $Upstream
 if ($LASTEXITCODE -ne 0) { throw "Upstream checkout failed" }
 $Actual = (git -C $External rev-parse HEAD).Trim()
 if ($Actual -ne $Upstream) { throw "Unexpected upstream SHA: $Actual" }
-cmake -S native/awg_v1 -B _build/awg_v1_msvc -G "Visual Studio 17 2022" -A x64 ("-DBC7ENC_ROOT=" + $External)
-if ($LASTEXITCODE -ne 0) { throw "CMake configure failed; VS2022 C++ required" }
-cmake --build _build/awg_v1_msvc --config Release --parallel 2
+$Configured = $false
+$BuildDir = ""
+# Windows runners can have VS2026 (generator 18) or VS2022 (generator 17).
+# Try both without touching original source or prior build directories.
+foreach ($Choice in @(
+    @("Visual Studio 18 2026", "_build/awg_v1_vs18"),
+    @("Visual Studio 17 2022", "_build/awg_v1_vs17")
+)) {
+    $Generator = $Choice[0]
+    $CandidateDir = $Choice[1]
+    cmake -S native/awg_v1 -B $CandidateDir -G $Generator -A x64 ("-DBC7ENC_ROOT=" + $External)
+    if ($LASTEXITCODE -eq 0) {
+        $Configured = $true
+        $BuildDir = $CandidateDir
+        Write-Output ("Using MSVC generator " + $Generator)
+        break
+    }
+}
+if (-not $Configured) {
+    throw "No compatible Visual Studio 2026/2022 C++ toolchain was found. Install VS C++ components or choose a supported compiler."
+}
+cmake --build $BuildDir --config Release --parallel 2
 if ($LASTEXITCODE -ne 0) { throw "MSVC compile failed" }
-$Exe = (Resolve-Path "_build/awg_v1_msvc/Release/awg_block.exe").Path
+$NativeExe = Get-ChildItem $BuildDir -Filter "awg_block.exe" -Recurse -File | Select-Object -First 1
+if ($null -eq $NativeExe) { throw "Native C++ executable missing after compilation" }
+$Exe = $NativeExe.FullName
 python -m pip install -r requirements.txt
 if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed" }
 $Groups = if ($Material -eq "all") { @("brick","fabric","metal","organic","stone","wood") } else { @($Material) }
