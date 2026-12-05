@@ -1,0 +1,9 @@
+[
+  {
+    "image_id": "brick_07",
+    "material": "brick",
+    "split": "train",
+    "path": "Brick_07.png",
+    "source_sha256": "29c5c28b54e81c7a7059468758c594b945245e6d61ca80100b45dfc748254dbe"
+  }
+]

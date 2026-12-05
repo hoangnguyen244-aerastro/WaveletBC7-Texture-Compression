@@ -1,0 +1,17 @@
+{
+  "checked": true,
+  "scope": "single TRAIN image MSVC/Windows smoke; not independent scientific benchmark",
+  "image_id": "brick_07",
+  "methods": [
+    "baseline",
+    "fast_plain",
+    "routed_exact",
+    "wavelet_fast",
+    "wavelet_routing_plain"
+  ],
+  "rows": 5,
+  "original_png_sha256": "29c5c28b54e81c7a7059468758c594b945245e6d61ca80100b45dfc748254dbe",
+  "encoder_binary_sha256": "7fd2b6dcd7533a706829e88f473bb02ff9806f5a3731e9b115b6ef0dec4b837f",
+  "source_commit": "95fa71e052cdf0473210a67bfd1eb989d696cf42",
+  "note": "One repetition, no warmup: time values only demonstration; compare on same Windows PC in future"
+}

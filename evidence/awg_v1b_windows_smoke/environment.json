@@ -1,0 +1,15 @@
+{
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "cpu": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "machine": "AMD64",
+  "git_commit": "95fa71e052cdf0473210a67bfd1eb989d696cf42",
+  "encoder_binary_sha256": "7fd2b6dcd7533a706829e88f473bb02ff9806f5a3731e9b115b6ef0dec4b837f",
+  "upstream_bc7enc_commit": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "numpy": "2.4.6",
+  "split_seed": "wavelet-bc7-v3-independent-2026-11-18",
+  "benchmark_scope": "CPU-only, pinned bc7enc block encoder, 1024x1024 textures",
+  "alpha_policy": "original RGB only, discard alpha, no compositing",
+  "time_scope": "native in-process candidate encoding+Wavelet+required block decode; excludes PNG I/O",
+  "limitations": "one material batch per GitHub hosted runner; not independent PC hardware; split inherits V3 source families"
+}
