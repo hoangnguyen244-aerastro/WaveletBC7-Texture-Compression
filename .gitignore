@@ -26,3 +26,7 @@ htmlcov/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Reproducible external MIT bc7enc checkout and native CMake build outputs
+_external/
+_build/

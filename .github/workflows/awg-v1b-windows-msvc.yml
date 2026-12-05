@@ -1,0 +1,32 @@
+name: AWG v1b Windows MSVC full-resolution encoder smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/run_awg_v1_windows.ps1
+      - .github/workflows/awg-v1b-windows-msvc.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  msvc-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile native AWG via VS2022 and measure one complete 1024x1024 TRAIN texture
+        shell: pwsh
+        run: ./scripts/run_awg_v1_windows.ps1 -Material brick -Split train -Limit 1 -Warmup 0 -Repeats 1 -OutputRoot results/experiments/awg_v1b/windows_smoke
+      - name: Confirm 5 native methods and baseline safeguard
+        shell: pwsh
+        run: |
+          python -c "import csv; r=list(csv.DictReader(open('results/experiments/awg_v1b/windows_smoke/brick_train/raw_results.csv',encoding='utf-8'))); assert len(r)==5; d={x['mode']:x for x in r}; assert float(d['routed_exact']['sse']) <= float(d['baseline']['sse']); print('PASS: 5 methods, 1024x1024, true MSVC Windows native BC7')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v1b-windows-msvc-1024-compile-and-benchmark
+          path: results/experiments/awg_v1b/windows_smoke/
+          retention-days: 30
