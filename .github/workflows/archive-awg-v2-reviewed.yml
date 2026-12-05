@@ -1,0 +1,78 @@
+name: Re-audit and publish AWG v2 72-TRAIN Pareto charts and corrected deltas
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/archive-awg-v2-reviewed.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-reviewed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Require completed successful six-material source benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/47484606466 --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47484606466
+          github-token: ${{ github.token }}
+          pattern: awg-v2-train-*
+          path: _awg_v2_original
+          merge-multiple: false
+      - name: Recompute and verify every original pixel-source hash and all 936 measurements
+        shell: bash
+        run: |
+          rm -rf evidence/awg_v2_train72
+          python -m scripts.summarize_awg_v2 --input _awg_v2_original --output evidence/awg_v2_train72
+      - name: Require both rendered Pareto figures and valid 72 x 13 audit
+        shell: bash
+        run: |
+          test -s evidence/awg_v2_train72/pareto_quality_time.png
+          test -s evidence/awg_v2_train72/gain_vs_upgrade_budget.png
+          python - <<'PY'
+          import json, csv
+          from pathlib import Path
+          p=Path("evidence/awg_v2_train72")
+          audit=json.loads((p/"VALIDATION.json").read_text())
+          assert audit["verified"] and audit["originals"]==72 and audit["rows"]==936
+          with (p/"summary_13_methods.csv").open(newline="",encoding="utf-8") as f:
+              rows={r["mode"]:r for r in csv.DictReader(f)}
+          assert float(rows["fast_plain"]["mean_psnr_delta_vs_full"]) < -1
+          assert float(rows["baseline"]["mean_psnr_delta_vs_fast"]) > 1
+          assert float(rows["fast_plain"]["median_image_speedup_vs_full"]) > 1
+          print("PASSED corrected fast/baseline paired deltas plus chart audit")
+          PY
+      - name: Display reviewed scientific report
+        run: cat evidence/awg_v2_train72/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awg-v2-reviewed-72train-chart-evidence
+          path: evidence/awg_v2_train72
+          retention-days: 60
+      - name: Preserve corrected scientific CSV and charts on main
+        shell: bash
+        run: |
+          set -euxo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A evidence/awg_v2_train72
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Review AWG v2 Pareto baseline PSNR deltas and archive verified science figures"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
