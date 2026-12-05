@@ -51,7 +51,12 @@ def assemble_expected(decoded, index):
     return out.transpose(0,2,1,3,4).reshape(h,w,3)
 
 
-def run(output, texconv, size, seed):
+def run(output, texconv, size, seed, images=None, provenance=None):
+    cases = patterns(size, seed) if images is None else images
+    synthetic = images is None
+    for key, pixels in cases.items():
+        if pixels.dtype != np.uint8 or pixels.shape != (size, size, 3):
+            raise ValueError(f"Invalid image case {key}: {pixels.shape} {pixels.dtype}")
     output = Path(output).resolve()
     if output.exists() and any(output.iterdir()):
         raise FileExistsError(f"Refusing overwrite: {output}")
@@ -64,19 +69,21 @@ def run(output, texconv, size, seed):
     codec = Texconv(str(exe), backend="cpu")
     env = environment()
     env.update({"texconv_sha256": sha256(exe), "backend":"CPU -nogpu", "size":size,
-                "seed":seed, "research_status":"synthetic-only feasibility pilot, not scientific test",
+                "seed":seed, "research_status":("synthetic-only feasibility pilot" if synthetic else "training-only texture crop engineering pilot"),
                 "os":platform.platform()})
     (output / "environment.json").write_text(json.dumps(env, indent=2), encoding="utf-8")
+    if provenance is not None:
+        (output / "input_provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
     (output / "protocol.json").write_text(json.dumps({
         "candidate_order":CANDIDATES,"unit":"4x4 BC7 blocks",
         "preprocessor":"vectorized 1-level Haar shrink",
         "features":"2-level Haar 4x4 energy","routed_thresholds":[0.02,0.15],
         "primary_metric":"uint8 RGB SSE against ORIGINAL, block-additive",
-        "limitations":["n=4 synthetic images","single time run","whole-image encoder for every candidate",
+        "limitations":["single time run","whole-image encoder for every candidate",
                        "no GPU benchmark","no independent test","not patent-verified"]},indent=2),
         encoding="utf-8")
     rows = []
-    for name, rgb in patterns(size, seed).items():
+    for name, rgb in cases.items():
         folder=output/name
         folder.mkdir()
         original=folder/"original.png"
@@ -102,7 +109,7 @@ def run(output, texconv, size, seed):
                          **measure(rgb,pix),"encode_ms":encode_ms,"preprocess_ms":preprocess_ms,
                          "decode_ms":decode_ms,"selection_ms":0.0,"assembly_ms":0.0,
                          "candidate_encode_total_ms":encode_ms,"dds_bytes":dds.stat().st_size,
-                         "chosen_blocks":0,"is_synthetic":True})
+                         "chosen_blocks":0,"is_synthetic":synthetic})
         baseline_sse=block_sse(rgb,decoded[0]).sum()
         for mode in ("routed","exhaustive"):
             start=time.perf_counter()
@@ -128,13 +135,13 @@ def run(output, texconv, size, seed):
                          "decode_ms":sum(decode_times)+actual_decode_ms,"selection_ms":select_ms,
                          "assembly_ms":assembly_ms,"candidate_encode_total_ms":sum(encode_times),
                          "dds_bytes":dds.stat().st_size,"chosen_blocks":int(np.count_nonzero(indices)),
-                         "is_synthetic":True})
+                         "is_synthetic":synthetic})
         print(f"PASS synthetic {name}: BC7 baseline SSE={baseline_sse:.0f} and exact/routed <= baseline")
     with (output/"raw_results.csv").open("w",newline="",encoding="utf-8") as fp:
         w=csv.DictWriter(fp,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    by_pattern={name:{r["method"]:r for r in rows if r["pattern"]==name} for name in patterns(size,seed)}
-    lines=["# AWG-BC7 v0 — synthetic-only pilot", "",
-       "**Not a scientific validation or patent novelty result.** Four procedurally generated textures, size "+str(size)+"×"+str(size)+", one Windows runner and one timing sample.","",
+    by_pattern={name:{r["method"]:r for r in rows if r["pattern"]==name} for name in cases}
+    lines=["# AWG-BC7 v0 — " + ("synthetic-only pilot" if synthetic else "training-only texture-crop engineering pilot"), "",
+       "**Not a scientific validation or patent novelty result.** "+str(len(cases))+(" synthetic patterns" if synthetic else " training-set texture crops")+", size "+str(size)+"×"+str(size)+", one Windows runner and one timing sample.","",
        "## Exact decoded-image SSE (sum of squared RGB errors; lower is better)", "",
        "| Pattern | BC7 baseline | Wavelet-routed | Exhaustive candidates |", "|---|---:|---:|---:|"]
     for name, cases in by_pattern.items():
