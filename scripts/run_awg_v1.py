@@ -205,7 +205,8 @@ def main():
         w.writeheader()
         w.writerows([{k:v for k,v in r.items() if k!="source_path"} for r in rows])
     (out/"input_sha256.json").write_text(json.dumps(sources,indent=2),encoding="utf-8")
-    report=["# AWG-BC7 v1 — batch research measurements","",
+    v2=any(mode.startswith("upgrade_") for mode in modes)
+    report=["# AWG-BC7 v2 — block-budget study" if v2 else "# AWG-BC7 v1 — batch research measurements","",
         f"Material: {args.material}; split: {args.split}; images: {len(entries)}; dimensions: 1024×1024.",
         f"Methods: {', '.join(modes)}; each method repeated {args.repeats} times after {args.warmup} warmups.",
         "**CPU-only / same bc7enc upstream; no GPU or VRAM improvement claim.**",
@@ -220,8 +221,13 @@ def main():
                       f"{np.mean([r['encode_ms_median'] for r in rr]):.2f} | "+
                       f"{np.mean([r['ssim'] for r in rr]):.6f} | "+
                       f"{np.mean([r['mse'] for r in rr]):.3f} |")
-    report += ["","**Not evidence of novelty or universal advantage.** Wavelet_fast uses a single BC7 call per block and may reduce quality; routed_exact uses two calls and cannot be called faster than baseline by construction.",
-     "A full, quality-matched comparison requires multiple encoder quality profiles, independent datasets and a fixed PC.",""]
+    if v2:
+        report += ["", "**Training-only, no novel-patent or GPU/compression-ratio claim.** Every upgrade policy keeps original RGB and compares fast BC7 against a selectively re-encoded full-BC7 block by decoded RGB SSE.",
+            "Do not ascribe any gain to Wavelet before comparing against error-only, random and variance selectors at the same exact block budget.",
+            "All 120 original textures were already inspected in v1, so only TRAIN is suitable for the next design iteration; external textures are needed for confirmation.", ""]
+    else:
+        report += ["","**Not evidence of novelty or universal advantage.** Wavelet_fast uses a single BC7 call per block and may reduce quality; routed_exact uses two calls and cannot be called faster than baseline by construction.",
+         "A full, quality-matched comparison requires multiple encoder quality profiles, independent datasets and a fixed PC.",""]
     (out/"REPORT.md").write_text("\n".join(report),encoding="utf-8")
     files=list(out.rglob("*"))
     manifest_hash={str(f.relative_to(out)).replace(os.sep,"/"):digest(f) for f in files if f.is_file()}
