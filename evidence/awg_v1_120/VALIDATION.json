@@ -1,0 +1,29 @@
+{
+  "aggregator_revision": "preprocessing/profile confounding explicitly acknowledged",
+  "verified": true,
+  "images": 120,
+  "rows": 480,
+  "paired_rows": 360,
+  "split_counts": {
+    "train": 72,
+    "validation": 24,
+    "test": 24
+  },
+  "methods": [
+    "baseline",
+    "fast_plain",
+    "wavelet_fast",
+    "routed_exact"
+  ],
+  "material_counts": {
+    "brick": 20,
+    "fabric": 20,
+    "metal": 20,
+    "organic": 20,
+    "stone": 20,
+    "wood": 20
+  },
+  "upstream_commit": "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0",
+  "source_commit": "7c575c86638d316d10877c8d22a10dd349dae1bb",
+  "scope": "CPU-only descriptive study, images not independently sourced"
+}

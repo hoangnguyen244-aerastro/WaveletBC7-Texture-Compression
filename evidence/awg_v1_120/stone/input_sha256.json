@@ -1,0 +1,142 @@
+[
+  {
+    "image_id": "stone_19",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_19.png",
+    "source_sha256": "c570cf6c19a359ebf35bcde2c3f14198c2af0f61870ee53717a74026580891e7"
+  },
+  {
+    "image_id": "stone_09",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_09.png",
+    "source_sha256": "8729564c64c4583ba098536ef0f79ad892352af0324c87292a2ec055f3ec05ae"
+  },
+  {
+    "image_id": "stone_17",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_17.png",
+    "source_sha256": "ceeb00bb136bc2d0cdedfb0de3f8e0ceb41204606da1b6bab5c484ca9c6e5aac"
+  },
+  {
+    "image_id": "stone_11",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_11.png",
+    "source_sha256": "fb6c0f53dd1d1b2e71b82ca3ca2f806dd024479e8dc2938a6220bff7eb299481"
+  },
+  {
+    "image_id": "stone_04",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_04.png",
+    "source_sha256": "e3812e1407989cdb007287006edb76f0eaa9cb4e1bde3887e7d5ed02ed9da5c4"
+  },
+  {
+    "image_id": "stone_20",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_20.png",
+    "source_sha256": "2e24ed59adeecbf28ae96be309dee0b4a18db9147d1ae1d42b358a13163d023c"
+  },
+  {
+    "image_id": "stone_06",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_06.png",
+    "source_sha256": "5c84f026383970c8390771ec14f26c950e2f62fa1735535056151b75a89b0cef"
+  },
+  {
+    "image_id": "stone_07",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_07.png",
+    "source_sha256": "bbfdc04421f5a12ab80d1ebbf25be96171a90323aae3c88c6ce5c47f09f30fc3"
+  },
+  {
+    "image_id": "stone_01",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_01.png",
+    "source_sha256": "1d7f33f6e79906a53abb6658e43fd106faea28132082e906beead05dc6a73390"
+  },
+  {
+    "image_id": "stone_10",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_10.png",
+    "source_sha256": "d83ea26624080fb36a3cc55840d6ce9c31352a2a6a32ca0d85011c8d581c5f96"
+  },
+  {
+    "image_id": "stone_03",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_03.png",
+    "source_sha256": "d5ad368abd75b40346d202667f0bf2885bccb42a1d38bcd3367a862c5008f44d"
+  },
+  {
+    "image_id": "stone_18",
+    "material": "stone",
+    "split": "train",
+    "path": "Stone_18.png",
+    "source_sha256": "e7868013742c08effe0aa9c76f165e22fcf042faf207332d4fa2071a11c42018"
+  },
+  {
+    "image_id": "stone_02",
+    "material": "stone",
+    "split": "validation",
+    "path": "Stone_02.png",
+    "source_sha256": "a71ee2f0812c2f627fab1834d4ac5cb5d4cd2683bcfd47d44404ad58ec7ff90d"
+  },
+  {
+    "image_id": "stone_12",
+    "material": "stone",
+    "split": "validation",
+    "path": "Stone_12.png",
+    "source_sha256": "f5c298b956d606ca27c6f500a3c77639600f2d4b3c5f6990919fc48df3f7c5ff"
+  },
+  {
+    "image_id": "stone_08",
+    "material": "stone",
+    "split": "validation",
+    "path": "Stone_08.png",
+    "source_sha256": "3413a5d809c5df2b6770f8976d63ff908082be88cd229e153c5e109b71b1acf2"
+  },
+  {
+    "image_id": "stone_14",
+    "material": "stone",
+    "split": "validation",
+    "path": "Stone_14.png",
+    "source_sha256": "39671f0eba2fe5eb9319cfae3660d4f2f10f721b3a5bd2f70e048c1dd1d69847"
+  },
+  {
+    "image_id": "stone_16",
+    "material": "stone",
+    "split": "test",
+    "path": "Stone_16.png",
+    "source_sha256": "db85c1900e8c91e0b1e9ca9dc9dd7adcc7ad7e5d1f2609187e248f431ec55bcc"
+  },
+  {
+    "image_id": "stone_13",
+    "material": "stone",
+    "split": "test",
+    "path": "Stone_13.png",
+    "source_sha256": "787fdfdc3f34b36689b75e75f39e96abef4410b56e713f7c6ceb20bd4c3b3a02"
+  },
+  {
+    "image_id": "stone_05",
+    "material": "stone",
+    "split": "test",
+    "path": "Stone_05.png",
+    "source_sha256": "d39c833de04340ba592c9f9a13fcd4affed0d5be8dc0e29c0da213907a0f87d2"
+  },
+  {
+    "image_id": "stone_15",
+    "material": "stone",
+    "split": "test",
+    "path": "Stone_15.png",
+    "source_sha256": "28761d017406fe1bcb768ff664c88a7868f50cc34dae2cf280eb638a6911f648"
+  }
+]
