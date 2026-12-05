@@ -99,6 +99,12 @@ static void compress_image(const std::vector<uint8_t>&rgb,int w,int h,
     if(mode=="fast_plain"){bc7enc_compress_block(dest,o,&fast);counts.calls++;continue;}
     const Wave a=wavelet(o);
     int which=a.fraction<.02f?2:a.fraction<.15f?1:3;
+    if(mode=="wavelet_routing_plain"){
+      // Same fast/full codec profile selection as wavelet_fast, but NO pixel modification.
+      // This separates Wavelet preprocessing from Wavelet-guided mode routing.
+      bc7enc_compress_block(dest,o,a.fraction<.15f?&fast:&full);
+      counts.calls++;continue;
+    }
     if(mode=="wavelet_fast"){
       int k=a.fraction<.15f?which:0;
       prepared(o,a,k,trial);

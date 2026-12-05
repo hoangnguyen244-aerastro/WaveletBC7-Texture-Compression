@@ -27,7 +27,7 @@ from src.wavelet_bc7.dds import inspect_bc7_dds
 MATERIALS = ("brick", "fabric", "metal", "organic", "stone", "wood")
 SPLIT_SEED = "wavelet-bc7-v3-independent-2026-11-18"
 UPSTREAM_COMMIT = "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0"
-MODES = ("baseline", "fast_plain", "wavelet_fast", "routed_exact")
+MODES = ("baseline", "fast_plain", "wavelet_routing_plain", "wavelet_fast", "routed_exact")
 FLAGS = 0x81007
 
 def digest(p):
