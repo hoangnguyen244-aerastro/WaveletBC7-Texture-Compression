@@ -42,8 +42,8 @@ Existing `resources/textures/train/albedo` contains 120 PNG files total, partiti
 
 ```powershell
 git switch experiment/awg-v3-sparse-wavelet-atlas-bc7
-python scripts/check_sparse_feasibility.py --limit 6 --output results/experiments/awg_v3_sparse/pilot_6.csv
-python scripts/check_sparse_feasibility.py --output results/experiments/awg_v3_sparse/train72.csv
+python -m scripts.check_sparse_feasibility --limit 6 --output results/experiments/awg_v3_sparse/pilot_6.csv
+python -m scripts.check_sparse_feasibility --output results/experiments/awg_v3_sparse/train72.csv
 ```
 
 The script inventories exact repeated 32×32 RGB macrotiles and sparsity of **one-level Haar coefficients of the left-neighbor tile residual** at two analysis thresholds. The reported rates are **diagnostics only**, not achieved compression rates or a decoder bitstream. Outcomes must not be presented as better than BC7 until a complete encoder+decoder and its actual file sizes exist.
