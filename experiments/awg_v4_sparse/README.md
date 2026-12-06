@@ -1,0 +1,6 @@
+# AWG v4 Sparse Wavelet / BC7 trade-off
+Pilot-compatible AWG1 custom storage stream. This is not a GPU-native format.
+Native reference: repository AWG v2 executable, pinned bc7enc upstream, baseline (RGB modes 1/6) and fast_plain (mode 6). No neural model.
+TRAIN: same 72 reserved 1024x1024 textures, 12 per material. Sweep q=4,8,16,32 at SSE ratios 1,2,4; compare spatial and Haar independently. Lock q by mean file bytes on TRAIN, tie-break by smaller q. TEST: 8 Poly Haven RGB diffuse textures per class, selected without quality measurements, CC0, Powered by Poly Haven. Exact RGB hashes checked against the entire old 120-image collection; source-family/near-duplicate review still required because historical provenance is incomplete. Do not tune on test.
+All stored bytes include AWG1 headers/record overhead. Zstd level 3 compresses the complete DDS. Independent decode from actual file, RGB SSE check, retained sample bitstreams and hashes for every measured stream. Native reference checks Pillow decoded pixels against native decoder. CPU timing includes subprocess/check, not historical native-only benchmark. One timing trial is exploratory; fixed-PC repeated timing remains required.
+No numerical results claimed before successful CI. Native mode 1/6 Full is not an exhaustive 8-mode BC7 encoder.
