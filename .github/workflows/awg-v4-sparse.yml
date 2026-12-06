@@ -1,0 +1,144 @@
+name: AWG v4 sparse native benchmark
+on:
+  push:
+    branches: [research/awg-v4-wavelet-bc7-tradeoff]
+    paths:
+      - '.github/workflows/awg-v4-sparse.yml'
+      - 'experiments/awg_v4_sparse/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone --filter=blob:none https://github.com/richgel999/bc7enc_rdo.git _external/bc7enc_rdo
+          git -C _external/bc7enc_rdo checkout b9438627eef73a1157e84201b6fa6eb2ffd6d9f0
+          test "$(git -C _external/bc7enc_rdo rev-parse HEAD)" = "b9438627eef73a1157e84201b6fa6eb2ffd6d9f0"
+          cmake -S native/awg_v2 -B _build/awg_v2 -DCMAKE_BUILD_TYPE=Release -DBC7ENC_ROOT="$PWD/_external/bc7enc_rdo"
+          cmake --build _build/awg_v2 --config Release -j 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awg-v4-native
+          path: _build/awg_v2/awg_v2
+  train:
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [brick, fabric, metal, organic, stone, wood]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 Pillow==11.3.0 scipy==1.13.1 scikit-image==0.24.0 pandas==2.2.3 matplotlib==3.9.4
+      - uses: actions/download-artifact@v4
+        with:
+          name: awg-v4-native
+          path: _native
+      - run: chmod +x _native/awg_v2
+      - run: python -m experiments.awg_v4_sparse.benchmark --material ${{ matrix.material }} --native _native/awg_v2 --output _train
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v4-train-${{ matrix.material }}
+          path: _train/
+          retention-days: 60
+  lock:
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 pandas==2.2.3 matplotlib==3.9.4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: awg-v4-train-*
+          path: _folds
+      - run: python -m experiments.awg_v4_sparse.summarize --input _folds --output _lock --split train
+      - run: cat _lock/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awg-v4-lock
+          path: _lock/
+          retention-days: 60
+  external:
+    needs: lock
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 Pillow==11.3.0
+      - run: python -m experiments.awg_v4_sparse.external --output _external_test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awg-v4-polyhaven-dataset
+          path: _external_test/
+          retention-days: 60
+  test:
+    needs: [native, lock, external]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [brick, fabric, metal, organic, stone, wood]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 Pillow==11.3.0 scipy==1.13.1 scikit-image==0.24.0 pandas==2.2.3 matplotlib==3.9.4
+      - uses: actions/download-artifact@v4
+        with:
+          name: awg-v4-native
+          path: _native
+      - uses: actions/download-artifact@v4
+        with:
+          name: awg-v4-lock
+          path: _lock
+      - uses: actions/download-artifact@v4
+        with:
+          name: awg-v4-polyhaven-dataset
+          path: _external_test
+      - run: chmod +x _native/awg_v2
+      - run: python -m experiments.awg_v4_sparse.benchmark --material ${{ matrix.material }} --native _native/awg_v2 --external-manifest _external_test/manifest.csv --lock _lock/locked_selection.json --output _test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: awg-v4-test-${{ matrix.material }}
+          path: _test/
+          retention-days: 60
+  aggregate:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==1.26.4 pandas==2.2.3 matplotlib==3.9.4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: awg-v4-test-*
+          path: _folds
+      - run: python -m experiments.awg_v4_sparse.summarize --input _folds --output _summary --split test
+      - run: cat _summary/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: awg-v4-external-audited
+          path: _summary/
+          retention-days: 60
