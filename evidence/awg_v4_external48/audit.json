@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "images": 48,
+  "methods": 9,
+  "rows": 432,
+  "passed": true,
+  "limitations": "Single-trial CPU wall time; exact hashes and SSE checked by driver; bootstrap image-level, conditional on sample; source-family audit outstanding"
+}

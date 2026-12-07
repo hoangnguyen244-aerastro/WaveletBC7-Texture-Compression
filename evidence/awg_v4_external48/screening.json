@@ -1,0 +1,188 @@
+{
+  "old_images": 120,
+  "external_images": 48,
+  "rejected": [
+    [
+      "leather_red_02",
+      "no sufficiently large diffuse png/jpeg",
+      [
+        "coll2",
+        "coll1",
+        "nor_dx",
+        "nor_gl",
+        "blend",
+        "gltf",
+        "arm",
+        "AO",
+        "Displacement",
+        "Rough",
+        "mtlx"
+      ]
+    ],
+    [
+      "tatami_mat_borderless",
+      "exact/dHash screening"
+    ],
+    [
+      "denim_fabric_06",
+      "exact/dHash screening"
+    ],
+    [
+      "leather_red_03",
+      "no sufficiently large diffuse png/jpeg",
+      [
+        "coll2",
+        "coll1",
+        "nor_dx",
+        "nor_gl",
+        "blend",
+        "gltf",
+        "arm",
+        "AO",
+        "Displacement",
+        "Rough",
+        "mtlx"
+      ]
+    ],
+    [
+      "knitted_fleece",
+      "exact/dHash screening"
+    ],
+    [
+      "book_pattern",
+      "no sufficiently large diffuse png/jpeg",
+      [
+        "nor_dx",
+        "nor_gl",
+        "blend",
+        "gltf",
+        "page",
+        "col2",
+        "arm",
+        "AO",
+        "Displacement",
+        "Rough",
+        "col1",
+        "mtlx"
+      ]
+    ],
+    [
+      "denmin_fabric_02",
+      "exact/dHash screening"
+    ],
+    [
+      "bi_stretch",
+      "exact/dHash screening"
+    ],
+    [
+      "terlenka",
+      "exact/dHash screening"
+    ],
+    [
+      "crepe_georgette",
+      "exact/dHash screening"
+    ],
+    [
+      "metal_plate_02",
+      "exact/dHash screening"
+    ],
+    [
+      "corrugated_iron_03",
+      "exact/dHash screening"
+    ],
+    [
+      "painted_metal_shutter",
+      "exact/dHash screening"
+    ],
+    [
+      "metal_grate_rusty",
+      "exact/dHash screening"
+    ],
+    [
+      "metal_plate",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_05",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_03",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_shutter",
+      "exact/dHash screening"
+    ],
+    [
+      "corrugated_iron_02",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal",
+      "exact/dHash screening"
+    ],
+    [
+      "green_metal_rust",
+      "exact/dHash screening"
+    ],
+    [
+      "blue_metal_plate",
+      "exact/dHash screening"
+    ],
+    [
+      "rusted_shutter",
+      "exact/dHash screening"
+    ],
+    [
+      "factory_wall",
+      "exact/dHash screening"
+    ],
+    [
+      "container_side",
+      "exact/dHash screening"
+    ],
+    [
+      "rust_coarse_01",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_02",
+      "exact/dHash screening"
+    ],
+    [
+      "box_profile_metal_sheet",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_grid",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_corrugated_iron",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_sheet",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_metal_04",
+      "exact/dHash screening"
+    ],
+    [
+      "rusty_painted_metal",
+      "exact/dHash screening"
+    ],
+    [
+      "moon_dusted_03",
+      "exact/dHash screening"
+    ],
+    [
+      "oak_veneer_04",
+      "exact/dHash screening"
+    ]
+  ],
+  "policy": "center crop 1024x1024 without resizing; select smallest sufficient 1k/2k/4k diffuse map; exact RGB SHA256 and 64-bit luminance dHash Hamming <=6 screened; not proof of no shared source families",
+  "credit": "Powered by Poly Haven; ambientCG.com; assets CC0"
+}
